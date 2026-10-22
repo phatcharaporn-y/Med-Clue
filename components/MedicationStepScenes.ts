@@ -23,7 +23,7 @@ const initial: Preparation = {
 };
 
 abstract class MedicationStepScene extends Phaser.Scene {
-  protected font = "Arial, sans-serif";
+  protected font = this.font;
   protected sceneTitleColor = "#ffffff";
   protected state: Preparation = { ...initial };
 
@@ -32,7 +32,7 @@ abstract class MedicationStepScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.font = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.font = `${promptFont}, sans-serif`;
     this.state = this.registry.get("medicationPreparation") ?? { ...initial };
     this.scale.on(Phaser.Scale.Events.RESIZE, onResize, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
@@ -289,7 +289,7 @@ export class MedicationCabinetScene extends MedicationStepScene {
       .setInteractive({ useHandCursor: selected });
     const icon = this.add
       .text(x - buttonW * 0.29, y, "✓", {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.font,
         fontSize: `${Math.max(19, buttonH * 0.38)}px`,
         fontStyle: "bold",
         color: selected ? "#ffffff" : "#bcb5b5",
@@ -352,7 +352,7 @@ export class MedicationCabinetScene extends MedicationStepScene {
       .setDepth(31);
     this.add
       .text(Math.max(24, width * 0.025), Math.max(30, height * 0.045), "< กลับ", {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.font,
         fontSize: `${Math.max(18, Math.min(26, height * 0.026))}px`,
         fontStyle: "bold",
         color: "#ffffff",
@@ -513,7 +513,7 @@ export class MedicationSyringesScene extends MedicationStepScene {
       .setInteractive({ useHandCursor: selected });
     const icon = this.add
       .text(x - buttonW * 0.29, y, "✓", {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.font,
         fontSize: `${Math.max(19, buttonH * 0.38)}px`,
         fontStyle: "bold",
         color: selected ? "#ffffff" : "#bcb5b5",
@@ -645,7 +645,7 @@ export class MedicationDoseScene extends MedicationStepScene {
       dosePositions.incrementHint.x,
       dosePositions.incrementHint.y,
       "ปรับครั้งละ 1 mg/dL",
-      Math.max(13, height * 0.016),
+      Math.max(14, height * 0.016),
       "#c1cbc5",
     );
     this.drawDoseArrow(
@@ -735,7 +735,7 @@ export class MedicationDoseScene extends MedicationStepScene {
       .setInteractive({ useHandCursor: !disabled });
     const icon = this.add
       .text(x - buttonW * 0.24, y, "✓", {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.font,
         fontSize: `${Math.max(19, buttonH * 0.38)}px`,
         fontStyle: "bold",
         color: disabled ? "#bcb5b5" : "#ffffff",
@@ -789,7 +789,7 @@ export class MedicationDoseScene extends MedicationStepScene {
       .setInteractive({ useHandCursor: true });
     const arrow = this.add
       .text(x, y - 1, label, {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.font,
         fontSize: `${radius * 0.78}px`,
         fontStyle: "bold",
         color: "#ffffff",
@@ -953,7 +953,7 @@ export class MedicationAspirationScene extends MedicationStepScene {
       .setInteractive({ useHandCursor: !disabled });
     const icon = this.add.text(x - width * 0.3, y,
       completed ? "✓" : this.isAspirating ? "●" : "▶", {
-      fontFamily: "Arial, sans-serif",
+      fontFamily: this.font,
       fontSize: `${Math.max(18, height * 0.32)}px`,
       fontStyle: "bold",
       color: disabled ? "#bcb5b5" : "#ffffff",

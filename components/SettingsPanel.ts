@@ -33,7 +33,7 @@ export function drawSettingsPanel(
     .replaceAll('"', "")
     .trim();
   const fontFamily =
-    options.fontFamily ?? `${promptFont || "Arial"}, Arial, sans-serif`;
+    options.fontFamily ?? `${promptFont || "Prompt"}, sans-serif`;
 
   const storedMute = localStorage.getItem(mutedStorageKey);
   const storedVolume = localStorage.getItem(volumeStorageKey);
@@ -72,7 +72,7 @@ export function drawSettingsPanel(
   scene.add
     .text(centerX, centerY - panelHeight * 0.205, "เสียงและการควบคุม", {
       fontFamily,
-      fontSize: `${Math.max(13, Math.min(17, height * 0.015))}px`,
+      fontSize: `${Math.max(14, Math.min(17, height * 0.015))}px`,
       color: "#735b42",
     })
     .setOrigin(0.5)

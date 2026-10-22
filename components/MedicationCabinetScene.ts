@@ -26,7 +26,7 @@ const syringeFrames = ["cabinetF1", "cabinetF2", "cabinetF3", "cabinetF4"];
 
 export class MedicationCabinetScene extends Phaser.Scene {
   private page: CabinetPage = "cabinet";
-  private uiFontFamily = "Arial, sans-serif";
+  private uiFontFamily = "Prompt, sans-serif";
   private preparation: MedicationPreparation = { ...initialPreparation };
   private notice?: Phaser.GameObjects.Text;
 
@@ -61,7 +61,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFontFamily = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFontFamily = `${promptFont}, sans-serif`;
     this.scale.on(Phaser.Scale.Events.RESIZE, this.draw, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.draw, this);
@@ -155,7 +155,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
       const label = this.add
         .text(x, y, `${step.label}${step.complete ? "  ✓" : ""}`, {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(12, Math.min(17, height * 0.016))}px`,
+          fontSize: `${Math.max(14, Math.min(17, height * 0.016))}px`,
           fontStyle: active ? "bold" : "normal",
           color: textColor,
         })
@@ -239,7 +239,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.add
       .text(vialX, vialY + vial.displayHeight * 0.62, "Regular Insulin U-100", {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(11, Math.min(17, height * 0.015))}px`,
+        fontSize: `${Math.max(14, Math.min(17, height * 0.015))}px`,
         fontStyle: "bold",
         color: "#162328",
         backgroundColor: "#f4eddd",
@@ -255,7 +255,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
           vialY - vial.displayHeight * 0.42,
           "✓",
           {
-            fontFamily: "Arial, sans-serif",
+            fontFamily: this.uiFontFamily,
             fontSize: "28px",
             fontStyle: "bold",
             color: "#2b7d61",
@@ -302,7 +302,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
           : "คลิกขวดยาบนชั้นเพื่อเลือก",
         {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(12, height * 0.014)}px`,
+          fontSize: `${Math.max(14, height * 0.014)}px`,
           color: this.preparation.medicineSelected ? "#2b7d61" : "#6a6f6b",
           align: "center",
         },
@@ -374,7 +374,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
           selected ? "เลือกแล้ว ✓" : "แตะเพื่อเลือก",
           {
             fontFamily: this.uiFontFamily,
-            fontSize: `${Math.max(11, height * 0.013)}px`,
+            fontSize: `${Math.max(14, height * 0.013)}px`,
             color: selected ? "#2b7d61" : "#67716e",
             align: "center",
           },
@@ -397,7 +397,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
           : `เลือกแล้ว: ${syringeNames[this.preparation.syringeSelected]}`,
         {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(13, height * 0.015)}px`,
+          fontSize: `${Math.max(14, height * 0.015)}px`,
           color: "#f2ead9",
           align: "center",
         },
@@ -446,7 +446,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.add
       .text(displayX, displayY - calcHeight * 0.13, "CBG  •  mg/dL", {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(12, height * 0.016)}px`,
+        fontSize: `${Math.max(14, height * 0.016)}px`,
         color: "#c7d4cc",
         align: "center",
       })
@@ -455,7 +455,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.add
       .text(displayX, displayY - calcHeight * 0.055, "ปรับครั้งละ 1 mg/dL", {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(9, height * 0.011)}px`,
+        fontSize: `${Math.max(14, height * 0.011)}px`,
         color: "#aebeb6",
         align: "center",
       })
@@ -467,7 +467,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
         displayY + calcHeight * 0.015,
         `${this.preparation.glucose}`,
         {
-          fontFamily: "Arial, sans-serif",
+          fontFamily: this.uiFontFamily,
           fontSize: `${Math.max(31, height * 0.052)}px`,
           fontStyle: "bold",
           color: "#f0f2cf",
@@ -485,7 +485,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.add
       .text(displayX, displayY + calcHeight * 0.24, resultText, {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(13, height * 0.018)}px`,
+        fontSize: `${Math.max(14, height * 0.018)}px`,
         fontStyle: "bold",
         color: this.preparation.doseCalculated ? "#c5f2c9" : "#d9ded9",
         stroke: "#101713",
@@ -520,7 +520,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
         canCalc ? "ยาและไซริงพร้อม ✓" : "ต้องเลือกยาและไซริงก่อนจึงจะคำนวณ",
         {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(13, height * 0.015)}px`,
+          fontSize: `${Math.max(14, height * 0.015)}px`,
           color: canCalc ? "#c9e3cf" : "#f4d7a2",
           align: "center",
         },
@@ -586,7 +586,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
       this.add
         .text(centerX, height * 0.77, this.aspirationBlockMessage(), {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(13, height * 0.016)}px`,
+          fontSize: `${Math.max(14, height * 0.016)}px`,
           color: "#f2d49a",
           align: "center",
         })
@@ -637,7 +637,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.add
       .text(width / 2, height * 0.225, subtitle, {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(12, height * 0.015)}px`,
+        fontSize: `${Math.max(14, height * 0.015)}px`,
         color: "#c1cbc5",
       })
       .setOrigin(0.5)
@@ -720,7 +720,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true });
     this.add
       .text(x, y - 1, label, {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.uiFontFamily,
         fontSize: `${radius * 1.3}px`,
         fontStyle: "bold",
         color: "#ffffff",
@@ -836,7 +836,7 @@ export class MedicationCabinetScene extends Phaser.Scene {
     this.notice = this.add
       .text(this.scale.width / 2, this.scale.height * 0.94, message, {
         fontFamily: this.uiFontFamily,
-        fontSize: `${Math.max(12, Math.min(18, this.scale.height * 0.016))}px`,
+        fontSize: `${Math.max(14, Math.min(18, this.scale.height * 0.016))}px`,
         fontStyle: "bold",
         color: "#fff3d9",
         backgroundColor: "#422f27",

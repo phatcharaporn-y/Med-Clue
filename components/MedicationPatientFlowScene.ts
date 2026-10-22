@@ -113,7 +113,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
   private topicIndex = 0;
   private selectedSite: string | null = null;
   private feedback = "เลือกแจ้งข้อมูลสำคัญแก่ผู้ป่วยให้ครบก่อนฉีดยา";
-  private uiFont = "Arial, sans-serif";
+  private uiFont = "Prompt, sans-serif";
   private settingsOpen = false;
 
   constructor() {
@@ -139,7 +139,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFont = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFont = `${promptFont}, sans-serif`;
     this.page = "pre-injection";
     this.selectedTopics = new Set();
     this.decidedTopics = new Set();
@@ -158,7 +158,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
     this.children.removeAll(true);
     const { width, height } = this.scale;
     const scale = Math.min(width / 1280, height / 720);
-    const textSize = (size: number) => `${Math.max(12, size * scale)}px`;
+    const textSize = (size: number) => `${Math.max(14, size * scale)}px`;
 
     this.add
       .rectangle(width / 2, height / 2, width, height, 0x000000, 0.54)
@@ -394,7 +394,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
     const panelW = Math.min(width * 0.56, 720);
     const panelH = Math.min(height * 0.73, 590);
     const panelScale = Math.min(1, panelW / 720, panelH / 590);
-    const panelTextSize = (size: number) => `${Math.max(12, size * panelScale)}px`;
+    const panelTextSize = (size: number) => `${Math.max(14, size * panelScale)}px`;
     this.add.rectangle(panelX + 6, panelY + 8, panelW, panelH, 0x171411, 0.4).setDepth(2);
     this.add.rectangle(panelX, panelY, panelW, panelH, 0xf1e7d4)
       .setStrokeStyle(3, 0x29251f)
@@ -404,7 +404,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
       .setDepth(4);
     this.add.rectangle(panelX, panelY - panelH * 0.5 + 7, panelW - 8, 10, 0x754444).setDepth(5);
     this.add.text(panelX - panelW * 0.42, panelY - panelH * 0.39, "INJECTION SITE", {
-      fontFamily: "Arial, sans-serif", fontSize: panelTextSize(12), fontStyle: "bold", color: "#754444", letterSpacing: 2,
+      fontFamily: this.uiFont, fontSize: panelTextSize(12), fontStyle: "bold", color: "#754444", letterSpacing: 2,
     }).setOrigin(0, 0.5).setDepth(6);
     this.add.text(panelX - panelW * 0.42, panelY - panelH * 0.3, "เลือกตำแหน่งฉีด", {
       fontFamily: this.uiFont, fontSize: panelTextSize(27), fontStyle: "bold", color: "#29251f",
@@ -433,7 +433,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
         .setStrokeStyle(1.5, 0x39332a)
         .setDepth(6);
       this.add.text(panelX - panelW * 0.34, rowY, selected ? "✓" : `${index + 1}`, {
-        fontFamily: "Arial, sans-serif", fontSize: panelTextSize(13), fontStyle: "bold", color: "#ffffff",
+        fontFamily: this.uiFont, fontSize: panelTextSize(13), fontStyle: "bold", color: "#ffffff",
       }).setOrigin(0.5).setDepth(7);
       this.add.text(panelX - panelW * 0.25, rowY, site.label, {
         fontFamily: this.uiFont, fontSize: panelTextSize(17), fontStyle: "bold", color: "#29251f",
@@ -453,7 +453,7 @@ export class MedicationPatientFlowScene extends Phaser.Scene {
         .setDepth(6)
         .setInteractive({ useHandCursor: true });
       const markerText = this.add.text(markerX, markerY, selected ? "✓" : `${index + 1}`, {
-        fontFamily: "Arial, sans-serif", fontSize: textSize(16), fontStyle: "bold", color: "#ffffff",
+        fontFamily: this.uiFont, fontSize: textSize(16), fontStyle: "bold", color: "#ffffff",
       }).setOrigin(0.5).setDepth(7);
       marker.on("pointerover", () => { marker.setScale(1.1); markerText.setScale(1.1); });
       marker.on("pointerout", () => { marker.setScale(1); markerText.setScale(1); });

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import LogoutLink from "../components/LogoutLink";
 
 const activities = [
   {
     icon: "/images/icon/book.png",
     title: "HOW TO PLAY",
     subtitle: "เรียนรู้วิธีการเล่นและ Game Guide",
-    href: "/lessons",
+    href: "/how-to-play",
     tone: "blue",
   },
   {
@@ -116,11 +117,11 @@ export default function Home() {
             <HomeIcon name="target" />
             <span>เล่น Simulation</span>
           </Link>
-          <Link className="nav-link" href="/game">
+          <Link className="nav-link" href="/simulation-history">
             <HomeIcon name="history" />
             <span>ประวัติของฉัน</span>
           </Link>
-          <Link className="nav-link" href="/lessons">
+          <Link className="nav-link" href="/pre-test">
             <HomeIcon name="check" />
             <span>แบบทดสอบ</span>
           </Link>
@@ -133,9 +134,7 @@ export default function Home() {
               <small>นักศึกษาคณะพยาบาลชั้นปีที่ 2</small>
             </div>
           </div>
-          <Link className="logout-link" href="/">
-            ↪ <span>ออกจากระบบ</span>
-          </Link>
+          <LogoutLink />
         </div>
       </aside>
 
@@ -146,9 +145,9 @@ export default function Home() {
             <b>/</b>
             <strong>หน้าแรก</strong>
           </div>
-          <button className="profile-button" aria-label="โปรไฟล์">
+          <Link className="profile-button" href="/profile" aria-label="โปรไฟล์">
             พ
-          </button>
+          </Link>
         </header>
         <main className="dashboard-content">
           <section className="welcome-row">
@@ -304,7 +303,7 @@ export default function Home() {
             </div>
             <div>
               <b>ช่วยเหลือ</b>
-              <Link href="/lessons">วิธีการใช้งาน</Link>
+              <Link href="/how-to-play">วิธีการใช้งาน</Link>
               <Link href="/lessons">ติดต่อเรา</Link>
             </div>
             <div className="footer-note">

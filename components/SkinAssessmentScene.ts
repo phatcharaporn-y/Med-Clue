@@ -12,7 +12,7 @@ const bodyAreas = [
 export class SkinAssessmentScene extends Phaser.Scene {
   private checkedAreas = new Set<string>();
   private lastCheckedAreaId: string | null = null;
-  private uiFont = "Arial, sans-serif";
+  private uiFont = "Prompt, sans-serif";
   private response = "แตะจุดสีส้มเพื่อตรวจสอบสภาพผิว";
 
   constructor() {
@@ -30,7 +30,7 @@ export class SkinAssessmentScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFont = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFont = `${promptFont}, sans-serif`;
     this.checkedAreas = new Set();
     this.lastCheckedAreaId = null;
     this.scale.on(Phaser.Scale.Events.RESIZE, this.draw, this);
@@ -44,7 +44,7 @@ export class SkinAssessmentScene extends Phaser.Scene {
     this.children.removeAll(true);
     const { width, height } = this.scale;
     const scale = Math.min(width / 1280, height / 720);
-    const textSize = (size: number) => `${Math.max(12, size * scale)}px`;
+    const textSize = (size: number) => `${Math.max(14, size * scale)}px`;
 
     this.add.rectangle(width / 2, height / 2, width, height, 0x000000, 0.52).setDepth(0);
     this.add
@@ -70,7 +70,7 @@ export class SkinAssessmentScene extends Phaser.Scene {
     const panelW = Math.min(width * 0.56, 720);
     const panelH = Math.min(height * 0.73, 590);
     const panelScale = Math.min(1, panelW / 720, panelH / 590);
-    const panelTextSize = (size: number) => `${Math.max(12, size * panelScale)}px`;
+    const panelTextSize = (size: number) => `${Math.max(14, size * panelScale)}px`;
     this.add.rectangle(panelX + 6, panelY + 8, panelW, panelH, 0x171411, 0.4).setDepth(2);
     this.add.rectangle(panelX, panelY, panelW, panelH, 0xf1e7d4)
       .setStrokeStyle(3, 0x29251f)
@@ -80,13 +80,13 @@ export class SkinAssessmentScene extends Phaser.Scene {
       .setDepth(4);
     this.add.rectangle(panelX, panelY - panelH * 0.5 + 7, panelW - 8, 10, 0x754444).setDepth(5);
     this.add.text(panelX - panelW * 0.42, panelY - panelH * 0.39, "SKIN ASSESSMENT", {
-      fontFamily: "Arial, sans-serif", fontSize: panelTextSize(12), fontStyle: "bold", color: "#754444", letterSpacing: 2,
+      fontFamily: this.uiFont, fontSize: panelTextSize(12), fontStyle: "bold", color: "#754444", letterSpacing: 2,
     }).setOrigin(0, 0.5).setDepth(5);
     this.add.text(panelX - panelW * 0.42, panelY - panelH * 0.3, "ตรวจสอบสภาพผิว", {
       fontFamily: this.uiFont, fontSize: panelTextSize(27), fontStyle: "bold", color: "#29251f",
     }).setOrigin(0, 0.5).setDepth(5);
     this.add.text(panelX + panelW * 0.42, panelY - panelH * 0.3, `${count}/${bodyAreas.length}`, {
-      fontFamily: "Arial, sans-serif", fontSize: panelTextSize(18), fontStyle: "bold", color: count === bodyAreas.length ? "#557263" : "#754444",
+      fontFamily: this.uiFont, fontSize: panelTextSize(18), fontStyle: "bold", color: count === bodyAreas.length ? "#557263" : "#754444",
     }).setOrigin(1, 0.5).setDepth(5);
     const trackX = panelX;
     const trackY = panelY - panelH * 0.21;
@@ -105,7 +105,7 @@ export class SkinAssessmentScene extends Phaser.Scene {
         .setStrokeStyle(1.5, checked ? 0xf2f5e9 : 0x39332a)
         .setDepth(6);
       this.add.text(panelX - panelW * 0.34, rowY, checked ? "✓" : `${index + 1}`, {
-        fontFamily: "Arial, sans-serif", fontSize: panelTextSize(13), fontStyle: "bold", color: "#ffffff",
+        fontFamily: this.uiFont, fontSize: panelTextSize(13), fontStyle: "bold", color: "#ffffff",
       }).setOrigin(0.5).setDepth(7);
       this.add.text(panelX - panelW * 0.25, rowY, area.label, {
         fontFamily: this.uiFont, fontSize: panelTextSize(17), fontStyle: "bold", color: "#29251f",
@@ -157,7 +157,7 @@ export class SkinAssessmentScene extends Phaser.Scene {
         .setDepth(6)
         .setInteractive({ useHandCursor: true });
       const markerLabel = this.add.text(markerX, markerY, checked ? "✓" : `${index + 1}`, {
-        fontFamily: "Arial, sans-serif", fontSize: textSize(19), fontStyle: "bold", color: "#ffffff",
+        fontFamily: this.uiFont, fontSize: textSize(19), fontStyle: "bold", color: "#ffffff",
       }).setOrigin(0.5).setDepth(7);
       marker.on("pointerover", () => {
         marker.setScale(1.12);

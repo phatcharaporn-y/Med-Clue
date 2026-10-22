@@ -87,7 +87,7 @@ export class PatientInteractionScene extends Phaser.Scene {
   private initialView: PatientView = "profile";
   private selectedAnswers: string[] = [];
   private initialQuestionIndex = 0;
-  private uiFont = "Arial, sans-serif";
+  private uiFont = "Prompt, sans-serif";
   private answerText = "เลือกคำถามเพื่อสนทนากับผู้ป่วย";
   private settingsOpen = false;
 
@@ -116,7 +116,7 @@ export class PatientInteractionScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFont = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFont = `${promptFont}, sans-serif`;
     this.view = this.initialView;
     this.settingsOpen = false;
     this.scale.on(Phaser.Scale.Events.RESIZE, this.draw, this);
@@ -130,7 +130,7 @@ export class PatientInteractionScene extends Phaser.Scene {
     this.children.removeAll(true);
     const { width, height } = this.scale;
     const scale = Math.min(width / 1280, height / 720);
-    const fontSize = (size: number) => `${Math.max(12, size * scale)}px`;
+    const fontSize = (size: number) => `${Math.max(14, size * scale)}px`;
     this.add
       .rectangle(width / 2, height / 2, width, height, 0x000000, 0.54)
       .setDepth(1);
