@@ -15,7 +15,7 @@ export default function LogoutLink({ className = "logout-link" }: { className?: 
     } catch {
       // Always leave the current page even if Supabase is temporarily unavailable.
     } finally {
-      router.push("/login");
+      router.push("/");
       router.refresh();
     }
   }
