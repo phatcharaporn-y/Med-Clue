@@ -98,7 +98,7 @@ export default function Home() {
 
   async function handleSignOut() {
     await signOut();
-    router.replace("/");
+    router.replace("/login");
   }
 
   function scrollMissions(direction: -1 | 1) {
@@ -130,6 +130,10 @@ export default function Home() {
           <Link className="nav-link" href="/simulation-history">
             <HomeIcon name="history" />
             <span>ประวัติของฉัน</span>
+          </Link>
+          <Link className="nav-link" href="/lessons">
+            <HomeIcon name="check" />
+            <span>แบบทดสอบ</span>
           </Link>
         </nav>
         <div className="sidebar-bottom">
