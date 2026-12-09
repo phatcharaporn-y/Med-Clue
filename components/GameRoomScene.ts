@@ -8,9 +8,9 @@ const roomObjects = [
     image: "medCart",
     hover: "medCartHover",
     x: 0.158,
-    y: 0.65,
-    height: 0.46,
-    hoverHeight: 0.46,
+    y: 0.628,
+    height: 0.395,
+    hoverHeight: 0.395,
     depth: 2,
   },
   {
@@ -18,9 +18,9 @@ const roomObjects = [
     image: "doctorDesk",
     hover: "doctorDeskHover",
     x: 0.314,
-    y: 0.65,
-    height: 0.35,
-    hoverHeight: 0.35,
+    y: 0.627,
+    height: 0.302,
+    hoverHeight: 0.302,
     depth: 2,
   },
   {
@@ -28,9 +28,9 @@ const roomObjects = [
     image: "patientBed",
     hover: "patientBedHover",
     x: 0.601,
-    y: 0.639,
-    height: 0.656,
-    hoverHeight: 0.656,
+    y: 0.618,
+    height: 0.558,
+    hoverHeight: 0.558,
     depth: 3,
   },
   {
@@ -38,14 +38,13 @@ const roomObjects = [
     image: "vitalMonitor",
     hover: "vitalMonitorHover",
     x: 0.837,
-    y: 0.598,
-    height: 0.501,
-    hoverHeight: 0.501,
+    y: 0.580,
+    height: 0.430,
+    hoverHeight: 0.430,
     depth: 4,
   },
 ] as const;
 
-const ROOM_LAYOUT_WIDTH = 1728;
 const ROOM_LAYOUT_HEIGHT = 1152;
 const exitReasons = [
   "ชื่อผู้ป่วยไม่ตรง",
@@ -111,24 +110,28 @@ export class GameRoomScene extends Phaser.Scene {
   private draw() {
     this.children.removeAll(true);
     const { width, height } = this.scale;
-    // Keep room props tied to a single design scale. Height-only sizing made
-    // them stay too large when the game viewport became narrow.
-    const roomScale = Math.min(
-      width / ROOM_LAYOUT_WIDTH,
-      height / ROOM_LAYOUT_HEIGHT,
-    );
     const background = this.add.image(width / 2, height / 2, "hospitalRoom");
     const source = this.textures
       .get("hospitalRoom")
       .getSourceImage() as HTMLImageElement;
-    background
-      .setScale(Math.max(width / source.width, height / source.height))
-      .setDepth(0);
+    const backgroundScale = Math.max(
+      width / source.width,
+      height / source.height,
+    );
+    const backgroundWidth = source.width * backgroundScale;
+    const backgroundHeight = source.height * backgroundScale;
+    const backgroundLeft = (width - backgroundWidth) / 2;
+    const backgroundTop = (height - backgroundHeight) / 2;
+    background.setScale(backgroundScale).setDepth(0);
+    // Position props in the same coordinate space as the cover-scaled room
+    // image. This keeps them attached to the furniture in the artwork when
+    // the viewport has a different aspect ratio.
+    const roomScale = backgroundHeight / ROOM_LAYOUT_HEIGHT;
 
     roomObjects.forEach((item) => {
       const sprite = this.add.image(
-        width * item.x,
-        height * item.y,
+        backgroundLeft + backgroundWidth * item.x,
+        backgroundTop + backgroundHeight * item.y,
         item.image,
       );
       const normalDisplayHeight = ROOM_LAYOUT_HEIGHT * roomScale * item.height;

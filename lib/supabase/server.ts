@@ -5,6 +5,7 @@ export function createClient() {
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   if (!url || !publishableKey) {
+  
     throw new Error("Missing Supabase environment variables.");
   }
 
