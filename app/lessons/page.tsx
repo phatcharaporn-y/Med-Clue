@@ -1,1 +1,3 @@
-export { dynamic, default } from "./LessonsPage";
+export const dynamic = "force-dynamic";
+
+export { default } from "./LessonsPage";
