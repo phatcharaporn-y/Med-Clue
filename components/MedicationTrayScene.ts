@@ -33,7 +33,7 @@ const trayItems = [
 ] as const;
 
 export class MedicationTrayScene extends Phaser.Scene {
-  private uiFontFamily = "Arial, sans-serif";
+  private uiFontFamily = "Prompt, sans-serif";
   private origin?: SceneOrigin;
   private hasAnimatedIn = false;
   private isClosing = false;
@@ -80,7 +80,7 @@ export class MedicationTrayScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFontFamily = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFontFamily = `${promptFont}, sans-serif`;
     this.sound.play("trayIconClick", { volume: 1 });
     this.scale.on(Phaser.Scale.Events.RESIZE, this.draw, this);
     this.draw();
@@ -304,7 +304,7 @@ export class MedicationTrayScene extends Phaser.Scene {
     const arrowX = left + buttonWidth * 0.92;
     const arrowLabel = this.add
       .text(arrowX, y, "›", {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: this.uiFontFamily,
         fontSize: `${Math.max(24, buttonHeight * 0.43)}px`,
         fontStyle: "bold",
         color: "#f6dbad",

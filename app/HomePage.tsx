@@ -127,7 +127,7 @@ export default function Home() {
             <HomeIcon name="target" />
             <span>เล่น Simulation</span>
           </Link>
-          <Link className="nav-link" href="/game">
+          <Link className="nav-link" href="/simulation-history">
             <HomeIcon name="history" />
             <span>ประวัติของฉัน</span>
           </Link>
@@ -155,9 +155,9 @@ export default function Home() {
             <b>/</b>
             <strong>หน้าแรก</strong>
           </div>
-          <button className="profile-button" aria-label="โปรไฟล์">
+          <Link className="profile-button" href="/profile" aria-label="โปรไฟล์">
             {displayInitial}
-          </button>
+          </Link>
         </header>
         <main className="dashboard-content">
           <section className="welcome-row">

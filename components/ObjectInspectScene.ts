@@ -17,7 +17,7 @@ export class ObjectInspectScene extends Phaser.Scene {
   private doctorPage: 1 | 2 = 1;
   private summaryPage: 1 | 2 = 1;
   private activeMARSelect: "medication" | "route" | "site" | null = null;
-  private uiFontFamily = "Arial, sans-serif";
+  private uiFontFamily = "Prompt, sans-serif";
   private countdownVolume = 0.2;
   private hasAnimatedIn = false;
   private isClosing = false;
@@ -65,7 +65,7 @@ export class ObjectInspectScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFontFamily = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFontFamily = `${promptFont}, sans-serif`;
     this.sound.play("inspectIconClick", { volume: 1 });
     if (this.objectId === "monitor") this.playCountdown();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.draw, this);
@@ -329,7 +329,7 @@ export class ObjectInspectScene extends Phaser.Scene {
     const left = centerX - folderWidth * 0.31;
     const valueX = centerX - folderWidth * 0.13;
     const startY = centerY - folderHeight * 0.34;
-    const fontSize = `${Math.max(11, Math.min(18, width * 0.009))}px`;
+    const fontSize = `${Math.max(14, Math.min(18, width * 0.009))}px`;
     this.add
       .text(centerX, startY, "ซักประวัติผู้ป่วย  (1/2)", {
         fontFamily: this.uiFontFamily,
@@ -383,7 +383,7 @@ export class ObjectInspectScene extends Phaser.Scene {
     const left = centerX - folderWidth * 0.31;
     const valueX = centerX + folderWidth * 0.015;
     const startY = centerY - folderHeight * 0.34;
-    const fontSize = `${Math.max(10, Math.min(16, width * 0.008))}px`;
+    const fontSize = `${Math.max(14, Math.min(16, width * 0.008))}px`;
     this.add
       .text(centerX, startY, "ซักประวัติผู้ป่วย  (2/2)", {
         fontFamily: this.uiFontFamily,
@@ -468,7 +468,7 @@ export class ObjectInspectScene extends Phaser.Scene {
         "V/S แรกรับ: BT 36.6, BP 138/82, HR 84, RR 18, SpO₂ 98%",
         {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(9, Math.min(13, width * 0.0065))}px`,
+          fontSize: `${Math.max(14, width * 0.0065)}px`,
           color: "#28231e",
           wordWrap: { width: folderWidth * 0.67 },
         },
@@ -591,7 +591,7 @@ export class ObjectInspectScene extends Phaser.Scene {
         label.setInteractive({ useHandCursor: true }).on("pointerdown", onClick);
         this.add
           .text(x + fieldWidth / 2 - 12, y, "⌄", {
-            fontFamily: "Arial, sans-serif",
+            fontFamily: this.uiFontFamily,
             fontSize: fieldFontSize,
             color: "#29251f",
           })
@@ -624,7 +624,7 @@ export class ObjectInspectScene extends Phaser.Scene {
       const controlY = firstY + (index === 0 ? -stepSize / 2 : stepSize / 2);
       this.add
         .text(controlX, controlY, label, {
-          fontFamily: "Arial, sans-serif",
+          fontFamily: this.uiFontFamily,
           fontSize: `${Math.max(16, fieldHeight * 0.42)}px`,
           fontStyle: "bold",
           color: "#29251f",
@@ -980,7 +980,7 @@ export class ObjectInspectScene extends Phaser.Scene {
       this.add
         .text(panelX, y, reading.label, {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(9, displayHeight * 0.02)}px`,
+          fontSize: `${Math.max(14, displayHeight * 0.02)}px`,
           fontStyle: "normal",
           color: "#a9c9bd",
         })
@@ -989,7 +989,7 @@ export class ObjectInspectScene extends Phaser.Scene {
       this.add
         .text(panelX, y + displayHeight * 0.025, reading.value, {
           fontFamily: this.uiFontFamily,
-          fontSize: `${Math.max(11, displayHeight * 0.025)}px`,
+          fontSize: `${Math.max(14, displayHeight * 0.025)}px`,
           fontStyle: "bold",
           color: reading.color,
           stroke: "#102321",

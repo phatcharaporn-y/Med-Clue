@@ -1,4 +1,4 @@
-﻿import Phaser from "phaser";
+import Phaser from "phaser";
 
 const guideSteps = [
   "อ่านข้อมูลผู้ป่วยและตรวจสอบประวัติให้ครบถ้วน",
@@ -16,7 +16,7 @@ export class CaseBriefScene extends Phaser.Scene {
   private patientPage: PatientPage = 1;
   private settingsOpen = false;
   private completedTasks = new Set<number>();
-  private uiFontFamily = "Arial, sans-serif";
+  private uiFontFamily = "Prompt, sans-serif";
 
   constructor() {
     super("CaseBrief");
@@ -39,7 +39,7 @@ export class CaseBriefScene extends Phaser.Scene {
       .getPropertyValue("--font-prompt")
       .replaceAll('"', "")
       .trim();
-    if (promptFont) this.uiFontFamily = `${promptFont}, Arial, sans-serif`;
+    if (promptFont) this.uiFontFamily = `${promptFont}, sans-serif`;
     this.scale.on(Phaser.Scale.Events.RESIZE, this.handleResize, this);
     if (sessionStorage.getItem("medclue-game-scene") === "GameRoom") {
       this.scene.start("GameRoom");

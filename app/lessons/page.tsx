@@ -1,3 +1,10 @@
-export const dynamic = "force-dynamic";
+import DashboardShell from "../../components/DashboardShell";
+import LearningZoneContent from "./LearningZoneContent";
 
-export { default } from "./LessonsPage";
+export default function LessonsPage() {
+  return (
+    <DashboardShell page="lessons">
+      <LearningZoneContent />
+    </DashboardShell>
+  );
+}

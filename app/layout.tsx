@@ -1,4 +1,7 @@
 import "./site.css";
+import "./globals.css";
+import "./lessons/drug-card/drug-card.css";
+import "./pre-test/quiz.css";
 import type { ReactNode } from "react";
 import { Prompt } from "next/font/google";
 import { AuthProvider } from "../components/AuthProvider";
