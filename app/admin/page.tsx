@@ -108,7 +108,8 @@ export default function AdminHomePage() {
         setGateMessage(profileError.message);
         return;
       }
-      if (profile?.account_type !== "admin") {
+      const account = profile as unknown as { account_type: string } | null;
+      if (account?.account_type !== "admin") {
         setGate("denied");
         return;
       }
@@ -119,9 +120,10 @@ export default function AdminHomePage() {
         .eq("user_id", user.id)
         .maybeSingle();
       if (disposed) return;
-      if (adminRecord) {
-        setAdminName(adminRecord.full_name || "ผู้ดูแลระบบ");
-        setJobTitle(adminRecord.job_title || "Administrator");
+      const admin = adminRecord as unknown as { full_name: string; job_title: string } | null;
+      if (admin) {
+        setAdminName(admin.full_name || "ผู้ดูแลระบบ");
+        setJobTitle(admin.job_title || "Administrator");
       }
 
       const { data, error: summaryError } = await supabase.rpc("get_admin_dashboard_summary");

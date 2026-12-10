@@ -66,7 +66,7 @@ export default function PreTestQuiz() {
 
   async function submitQuiz(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const score = answers.reduce((total, answer, index) => total + (answer === questions[index].answer ? 1 : 0), 0);
+    const score = answers.reduce<number>((total, answer, index) => total + (answer === questions[index].answer ? 1 : 0), 0);
     if (answeredCount !== questions.length) {
       setShowNotice(true);
       document.getElementById(`question-${answers.findIndex((answer) => answer === null) + 1}`)?.scrollIntoView({ behavior: "smooth", block: "center" });

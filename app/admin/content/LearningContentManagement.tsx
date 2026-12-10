@@ -153,7 +153,8 @@ export default function LearningContentManagement() {
         const { data, error: profileError } = await supabase.from("users").select("account_type").eq("id", user.id).maybeSingle();
         if (!active) return;
         if (profileError) { setGate("error"); return; }
-        setGate(data?.account_type === "admin" ? "ready" : "denied");
+        const profile = data as unknown as { account_type: string } | null;
+        setGate(profile?.account_type === "admin" ? "ready" : "denied");
       } catch {
         if (active) setGate("error");
       }

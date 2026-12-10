@@ -10,7 +10,7 @@ export async function recordLearningActivity(
   if (userError) throw userError;
   if (!user) return;
 
-  const { error } = await supabase.from("learning_activities").insert({
+  const { error } = await (supabase as any).from("learning_activities").insert({
     user_id: user.id,
     activity_type: activityType,
     score,
